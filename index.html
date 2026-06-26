@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة التسجل في المخيمات الأنشطة</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons Browser Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <!-- Header (Sticky, shown only on user pages) -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <div class="logo" onclick="window.location.hash = '#home'">
+        <div class="logo-icon">
+          <i data-lucide="tent"></i>
+        </div>
+        <div class="logo-text">منصة تسجيل <span> في المخيمات و الأنشطة </span></div>
+      </div>
+      <!-- Desktop Nav -->
+      <nav class="nav-desktop">
+        <a href="#home" class="nav-link active" data-route="home">الرئيسية</a>
+        <a href="#register" class="nav-link" data-route="register">سجل الآن</a>
+        <a href="#status" class="nav-link" data-route="status">حالة الطلب</a>
+        <a href="#admin-login" class="nav-admin-link">
+          <i data-lucide="lock-keyhole" style="width: 14px; height: 14px;"></i>
+          <span>بوابة المشرفين</span>
+        </a>
+      </nav>
+      <!-- Mobile hamburger button -->
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="القائمة">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <button class="mobile-nav-link active" onclick="navigate('#home')">
+        <i data-lucide="home"></i> الرئيسية
+      </button>
+      <button class="mobile-nav-link" onclick="navigate('#register')">
+        <i data-lucide="edit"></i> سجل الآن
+      </button>
+      <button class="mobile-nav-link" onclick="navigate('#status')">
+        <i data-lucide="search"></i> حالة الطلب
+      </button>
+      <hr class="mobile-menu-divider">
+      <button class="mobile-nav-link" onclick="navigate('#admin-login')">
+        <i data-lucide="lock-keyhole"></i> بوابة المشرفين
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE: Home -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            التسجيل مفتوح
+          </div>
+          <h1>مرحباً بكم في <br><span class="highlight"> منصة المخيمات والأنشطة <svg viewBox="0 0 200 8" fill="none"
+                xmlns="http://www.w3.org/2000/svg" style="display:block; margin-top: 0.5rem;">
+                <path d="M2 6C60 2 120 2 198 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              </svg></span></h1>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary btn-lg btn-rounded">
+              <i data-lucide="edit"></i> سجّل الآن
+            </a>
+            <a href="#status" class="btn btn-outline btn-lg btn-rounded">
+              <i data-lucide="search"></i> متابعة حالة الطلب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Register -->
+    <section id="page-register" class="page-section">
+      <div class="container page-container">
+        <button class="back-link" onclick="window.location.hash = '#home'">
+          <i data-lucide="arrow-right"></i> العودة للرئيسية
+        </button>
+        <div class="page-center">
+          <h1 class="page-title">نموذج التسجيل</h1>
+          <p class="page-desc">يرجى تعبئة البيانات التالية بدقة لتسجيل طلب الانضمام للمخيم.</p>
+        </div>
+
+        <!-- Red Warning Notice -->
+        <div style="background:#fff0f0;border:2px solid #e53e3e;border-radius:0.75rem;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:flex-start;gap:0.75rem;color:#c53030;font-weight:600;font-size:0.95rem;line-height:1.6;">
+          <span style="font-size:1.3rem;flex-shrink:0;">⚠️</span>
+          <span>يجب إحضار الملف ورقياً إلى المسؤول، وإلا لن يُقبل طلبك.</span>
+        </div>
+
+        <div id="register-form-container" class="card">
+          <div class="card-content">
+            <form id="register-form">
+              <div class="form-grid">
+                <!-- Section 1: Personal Info -->
+                <h3 class="form-section-title">المعلومات الشخصية</h3>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" class="form-input" placeholder="الاسم الشخصي والعائلي" required
+                      minlength="3">
+                    <div class="form-error" id="err-fullName"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="birthDate">تاريخ الميلاد</label>
+                    <input type="date" id="birthDate" class="form-input" required>
+                    <div class="form-error" id="err-birthDate"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">الجنس</label>
+                  <div class="radio-group">
+                    <div class="radio-item">
+                      <input type="radio" id="gender-male" name="gender" value="male" checked>
+                      <label for="gender-male">ذكر</label>
+                    </div>
+                    <div class="radio-item">
+                      <input type="radio" id="gender-female" name="gender" value="female">
+                      <label for="gender-female">أنثى</label>
+                    </div>
+                  </div>
+                  <div class="form-error" id="err-gender"></div>
+                </div>
+
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="nationalId">رقم بطاقة التعريف الوطنية <span
+                        class="optional">(اختياري)</span></label>
+                    <input type="text" id="nationalId" class="form-input" placeholder="رقم الهوية">
+                    <div class="form-error" id="err-nationalId"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="city">العنوان / المدينة</label>
+                    <input type="text" id="city" class="form-input" placeholder="المدينة الحالية" required
+                      minlength="2">
+                    <div class="form-error" id="err-city"></div>
+                  </div>
+                </div>
+
+                <!-- Section 2: Contact Info -->
+                <h3 class="form-section-title">معلومات التواصل</h3>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" dir="ltr" class="form-input text-right" placeholder="+213 XXX XX XX XX"
+                      required>
+                    <div class="form-error" id="err-phone"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" dir="ltr" class="form-input text-right"
+                      placeholder="example@email.com" required>
+                    <div class="form-error" id="err-email"></div>
+                  </div>
+                </div>
+
+                <!-- Section 3: Camp Info -->
+                <h3 class="form-section-title">تفاصيل المشاركة</h3>
+                <div class="form-group">
+                  <label class="form-label" for="activityId">النشاط أو المخيم</label>
+                  <select id="activityId" class="form-select" required>
+                    <option value="" disabled selected>اختر المخيم المناسب</option>
+                  </select>
+                  <div class="form-error" id="err-activityId"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="bloodGroup">زمرة الدم <span class="required">*</span></label>
+                  <select id="bloodGroup" class="form-select" required>
+                    <option value="" disabled selected>اختر زمرة الدم</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                  <div class="form-error" id="err-bloodGroup"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="notes">ملاحظات إضافية <span class="optional">(حالة صحية خاصة، أدوية،
+                      الخ)</span></label>
+                  <textarea id="notes" class="form-textarea"
+                    placeholder="أضف أي معلومات هامة يجب أن يعرفها المشرفون..."></textarea>
+                  <div class="form-error" id="err-notes"></div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-6 border-t border-border flex justify-end">
+                  <button type="submit" id="btn-submit-registration"
+                    class="btn btn-primary btn-lg btn-rounded w-full md:w-auto">
+                    إرسال الطلب
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Success Screen (Hidden by default) -->
+        <div id="register-success" class="success-screen hidden">
+          <div class="success-icon">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <h1 class="success-title">تم إرسال طلبك بنجاح</h1>
+          <p class="success-desc">سيتم التواصل معك قريباً لتأكيد التسجيل.</p>
+          <div class="ref-card">
+            <p>رقمك المرجعي لمتابعة الطلب هو:</p>
+            <div class="ref-number" id="success-ref-number">REG-00000</div>
+            <p class="hint">يرجى الاحتفاظ بهذا الرقم أو البريد الإلكتروني الذي سجلت به لمتابعة حالة طلبك.</p>
+          </div>
+          <div class="success-actions">
+            <button class="btn btn-primary btn-rounded btn-lg" onclick="window.location.hash = '#status'">متابعة حالة
+              الطلب</button>
+            <button class="btn btn-outline btn-rounded btn-lg" onclick="window.location.hash = '#home'">العودة
+              للرئيسية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Status Check -->
+    <section id="page-status" class="page-section">
+      <div class="container page-container">
+        <button class="back-link" onclick="window.location.hash = '#home'">
+          <i data-lucide="arrow-right"></i> العودة للرئيسية
+        </button>
+        <div class="page-center">
+          <h1 class="page-title">متابعة حالة الطلب</h1>
+          <p class="page-desc">أدخل البريد الإلكتروني أو الرقم المرجعي الخاص بك للاستعلام عن حالة تسجيلك في المخيم.</p>
+        </div>
+
+        <div class="card max-w-2xl mx-auto w-full mb-12 overflow-hidden bg-white">
+          <div class="card-content p-2 sm:p-4">
+            <form id="status-form" class="flex flex-col sm:flex-row gap-3">
+              <div style="flex: 1; position: relative;">
+                <i data-lucide="search" class="search-icon"
+                  style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--fg-muted); width: 1.25rem; height: 1.25rem;"></i>
+                <input type="text" id="status-query" class="form-input input-lg"
+                  placeholder="البريد الإلكتروني أو الرقم المرجعي..." style="padding-right: 3rem;" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-rounded shrink-0">تحقق من الحالة</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Result Box (Hidden by default) -->
+        <div id="status-result" class="max-w-3xl mx-auto w-full hidden">
+          <div class="card overflow-hidden">
+            <div class="status-result-header">
+              <div>
+                <p class="status-ref">الرقم المرجعي: <code id="result-ref">REG-00000</code></p>
+                <h2 class="detail-name" id="result-name">فلان بن فلان</h2>
+              </div>
+              <div id="result-status-badge">
+                <!-- Will be dynamically populated -->
+              </div>
+            </div>
+
+            <div class="card-content p-6 sm:p-8" style="display: flex; flex-direction: column; gap: 2rem;">
+              <div class="status-detail-grid">
+                <div>
+                  <h4 class="detail-section-title">معلومات النشاط</h4>
+                  <div class="detail-row">
+                    <div class="detail-icon">
+                      <i data-lucide="tent"></i>
+                    </div>
+                    <div>
+                      <p class="detail-name" id="result-activity-name">اسم المخيم</p>
+                      <p class="detail-sub"><i data-lucide="map-pin" style="width: 14px; height: 14px;"></i> راجع تفاصيل
+                        الأنشطة في حسابك</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="detail-section-title">بيانات الاتصال</h4>
+                  <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <p class="contact-item"><span class="contact-label">الهاتف:</span> <span class="contact-value"
+                        id="result-phone" dir="ltr"></span></p>
+                    <p class="contact-item"><span class="contact-label">البريد:</span> <span class="contact-value"
+                        id="result-email"></span></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message box depending on status -->
+              <div id="result-status-msg-box">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Box (Hidden by default) -->
+        <div id="status-error"
+          class="max-w-2xl mx-auto w-full p-6 bg-red-50 text-red-800 rounded-2xl border border-red-100 text-center hidden">
+          <i data-lucide="x-circle"
+            style="width: 2.5rem; height: 2.5rem; margin: 0 auto 0.75rem; color: var(--red-400);"></i>
+          <h3 class="text-lg font-bold mb-1">لم يتم العثور على طلب</h3>
+          <p class="opacity-90">تأكد من صحة البريد الإلكتروني أو الرقم المرجعي والمحاولة مرة أخرى.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Admin Login -->
+    <section id="page-admin-login" class="page-section">
+      <div class="login-page">
+        <div class="login-card">
+          <div class="login-header">
+            <div class="login-icon">
+              <i data-lucide="tent"></i>
+            </div>
+            <h1 class="login-title">بوابة المشرفين</h1>
+            <p class="login-subtitle">تسجيل الدخول لإدارة المخيمات والطلبات</p>
+          </div>
+
+          <div id="login-error-msg" class="login-error hidden">
+            <i data-lucide="lock-keyhole"></i>
+            <span id="login-error-text">فشل تسجيل الدخول</span>
+          </div>
+
+          <form id="login-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label" for="login-email">البريد الإلكتروني</label>
+              <input type="email" id="login-email" dir="ltr" class="form-input text-right" style="height: 3rem;"
+                placeholder="admin@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">كلمة المرور</label>
+              <input type="password" id="login-password" dir="ltr" class="form-input text-right" style="height: 3rem;"
+                required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-rounded w-full"
+              style="height: 3rem; font-size: 1.125rem;">دخول</button>
+          </form>
+
+          <div style="margin-top: 2rem; text-align: center;">
+            <a href="#home" class="nav-link" style="font-size: 0.875rem;">العودة للرئيسية</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Admin Dashboard -->
+    <section id="page-admin-dashboard" class="page-section">
+      <header class="admin-header">
+        <div class="container admin-header-inner">
+          <div class="admin-logo">
+            <div class="admin-logo-icon">
+              <i data-lucide="tent"></i>
+            </div>
+            <h1 class="admin-title">لوحة تحكم المشرف</h1>
+          </div>
+          <div class="admin-header-right">
+            <span class="admin-email" id="admin-session-email">admin@camps.dz</span>
+            <button id="btn-admin-logout" class="btn btn-outline btn-sm text-red-600 border-red-200"
+              style="display: inline-flex; align-items: center; gap: 0.5rem;">
+              <i data-lucide="log-out" style="width: 1rem; height: 1rem;"></i> تسجيل الخروج
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-body">
+        <div class="container admin-main">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">
+                <i data-lucide="users"></i>
+              </div>
+              <p class="stat-label">إجمالي الطلبات</p>
+              <h3 class="stat-value" id="stat-total">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <p class="stat-label">المقبولون</p>
+              <h3 class="stat-value" id="stat-accepted">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange">
+                <i data-lucide="clock"></i>
+              </div>
+              <p class="stat-label">قيد الانتظار</p>
+              <h3 class="stat-value" id="stat-pending">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">
+                <i data-lucide="x-circle"></i>
+              </div>
+              <p class="stat-label">المرفوضون</p>
+              <h3 class="stat-value" id="stat-rejected">0</h3>
+            </div>
+          </div>
+
+          <!-- Main Content Tabs -->
+          <div class="tabs-container">
+            <div class="tabs-list">
+              <button class="tab-trigger active" id="tab-btn-registrations"
+                onclick="switchAdminTab('registrations')">الطلبات</button>
+              <button class="tab-trigger" id="tab-btn-activities" onclick="switchAdminTab('activities')">الأنشطة
+                والمخيمات</button>
+            </div>
+
+            <!-- TAB: Registrations -->
+            <div id="tab-content-registrations" class="tab-content active">
+              <div class="space-y-6" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="filter-bar">
+                  <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="admin-search-input" class="form-input input-search"
+                      placeholder="بحث عن طريق الاسم..." style="padding-right: 2.5rem;">
+                  </div>
+                  <div class="filter-controls">
+                    <span class="filter-label">تصفية حسب:</span>
+                    <select id="admin-filter-status" class="form-select"
+                      style="width: auto; padding-right: 2rem; padding-left: 2rem;">
+                      <option value="all">كل الحالات</option>
+                      <option value="pending">قيد الانتظار</option>
+                      <option value="accepted">مقبول</option>
+                      <option value="rejected">مرفوض</option>
+                    </select>
+                    <button id="btn-export-csv" class="btn btn-outline"
+                      style="display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem;">
+                      <i data-lucide="download" style="width: 1rem; height: 1rem;"></i> تصدير CSV
+                    </button>
+                    <button id="btn-clear-registrations" class="btn btn-danger"
+                      style="display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem;"
+                      onclick="openClearModal()">
+                      <i data-lucide="trash-2" style="width: 1rem; height: 1rem;"></i> مسح الكل
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Registrations Table -->
+                <div class="table-wrapper">
+                  <table class="data-table" id="registrations-table">
+                    <thead>
+                      <tr>
+                        <th>المشترك</th>
+                        <th>رقم الهوية / المدينة</th>
+                        <th>النشاط</th>
+                        <th>الحالة</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="registrations-table-body">
+                      <!-- Dynamically populated -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: Activities -->
+            <div id="tab-content-activities" class="tab-content">
+              <div class="space-y-6" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <!-- Quick Add -->
+                <div class="quick-add">
+                  <h3>إضافة مخيم/نشاط جديد</h3>
+                  <p>أدخل اسم المخيم لإضافته مباشرة ببيانات افتراضية (100 مقعد متاح، نشط).</p>
+                  <div class="quick-add-row">
+                    <input type="text" id="quick-activity-name" class="form-input" placeholder="اسم المخيم الجديد...">
+                    <button id="btn-add-activity" class="btn btn-primary"
+                      style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                      <i data-lucide="plus" style="width: 1.25rem; height: 1.25rem;"></i> إضافة
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Activities List Card -->
+                <div class="card">
+                  <div class="list-header">
+                    <h3>جميع المخيمات والأنشطة</h3>
+                  </div>
+                  <div id="activities-list-container" style="display: flex; flex-direction: column;">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (shown only on user pages) -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <i data-lucide="tent"></i>
+        <span>المخيمات الوطنية</span>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Rejection Modal -->
+  <div id="modal-reject" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title text-red-600">
+          <i data-lucide="alert-circle" style="width: 1.25rem; height: 1.25rem;"></i> رفض طلب التسجيل
+        </h3>
+        <p class="modal-desc">الرجاء إدخال سبب رفض الطلب. سيتم إرساله للمشارك.</p>
+      </div>
+      <div class="modal-body">
+        <textarea id="reject-reason-input" class="form-textarea"
+          placeholder="اكتب سبب الرفض هنا... (مثال: السن غير مناسب للبرنامج، عدم توفر مقاعد شاغرة)"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeRejectModal()">إلغاء</button>
+        <button class="btn btn-danger" id="btn-confirm-reject">تأكيد الرفض</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="modal-details" class="modal-overlay hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i data-lucide="users" style="width: 1.25rem; height: 1.25rem;"></i> تفاصيل طلب التسجيل
+        </h3>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div>
+            <div class="label-sm">الاسم الكامل</div>
+            <div class="value" id="detail-fullName"></div>
+          </div>
+          <div>
+            <div class="label-sm">الرقم المرجعي</div>
+            <div class="value font-mono" id="detail-ref"></div>
+          </div>
+          <div>
+            <div class="label-sm">الجنس</div>
+            <div class="value" id="detail-gender"></div>
+          </div>
+          <div>
+            <div class="label-sm">تاريخ الميلاد</div>
+            <div class="value" id="detail-birthDate"></div>
+          </div>
+          <div>
+            <div class="label-sm">البريد الإلكتروني</div>
+            <div class="value" id="detail-email"></div>
+          </div>
+          <div>
+            <div class="label-sm">رقم الهاتف</div>
+            <div class="value" id="detail-phone"></div>
+          </div>
+          <div>
+            <div class="label-sm">المدينة / العنوان</div>
+            <div class="value" id="detail-city"></div>
+          </div>
+          <div>
+            <div class="label-sm">رقم بطاقة الهوية</div>
+            <div class="value" id="detail-nationalId"></div>
+          </div>
+          <div class="full">
+            <div class="label-sm">النشاط المطلوب</div>
+            <div class="value highlight-activity" id="detail-activityName"></div>
+          </div>
+          <div class="full">
+            <div class="label-sm">تاريخ التسجيل</div>
+            <div class="value" id="detail-createdAt"></div>
+          </div>
+          <div>
+            <div class="label-sm">زمرة الدم</div>
+            <div class="value" id="detail-bloodGroup"></div>
+          </div>
+          <div class="full hidden" id="detail-notes-container">
+            <div class="label-sm">ملاحظات إضافية</div>
+            <div class="notes-box" id="detail-notes"></div>
+          </div>
+          <div class="full hidden" id="detail-reject-container">
+            <div class="reject-box">
+              <div class="label-sm">سبب الرفض</div>
+              <div id="detail-rejectionReason"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeDetailsModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Registrations Confirmation Modal -->
+  <div id="modal-clear-registrations" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title text-red-600">
+          <i data-lucide="trash-2" style="width: 1.25rem; height: 1.25rem;"></i> مسح جميع المسجلين
+        </h3>
+        <p class="modal-desc">هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع سجلات التسجيل بشكل نهائي.</p>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--red-50, #fff5f5); border: 1.5px solid var(--red-200, #fca5a5); border-radius: var(--radius-lg); padding: 1rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+          <i data-lucide="alert-triangle" style="width: 1.25rem; height: 1.25rem; color: var(--red-600, #dc2626); flex-shrink: 0; margin-top: 0.1rem;"></i>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--red-700, #b91c1c); font-weight: 500;">
+            هل أنت متأكد من رغبتك في مسح جميع المسجلين؟ لن تتمكن من استعادة هذه البيانات.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeClearModal()">إلغاء</button>
+        <button class="btn btn-danger" id="btn-confirm-clear" onclick="confirmClearRegistrations()">
+          <i data-lucide="trash-2" style="width: 1rem; height: 1rem;"></i> نعم، مسح الكل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase JS Client Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
